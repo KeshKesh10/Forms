@@ -1,0 +1,48 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:1.21.0
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"
+    ports:
+      - "8000:8000"
+    volumes:
+      - dynamodb-data:/home/dynamodblocal/data
+
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin:latest
+    ports:
+      - "8001:8001"
+    environment:
+      DYNAMO_ENDPOINT: http://dynamodb:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+    depends_on:
+      - dynamodb
+
+  api:
+    build:
+      context: ./api
+    ports:
+      - "3002:3001"
+    environment:
+      PORT: 3001
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      DYNAMODB_ENDPOINT: http://dynamodb:8000
+      TABLE_NAME: signups
+    depends_on:
+      - dynamodb
+
+  ui:
+    build:
+      context: ./ui
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:3002
+    depends_on:
+      - api
+
+volumes:
+  dynamodb-data:

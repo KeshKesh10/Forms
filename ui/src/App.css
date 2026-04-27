@@ -1,0 +1,148 @@
+.page-shell {
+  padding: 1.5rem;
+}
+
+.simple-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.helper-text {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.signup-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.field-row span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-row input,
+.field-row select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.field-row input:focus,
+.field-row select:focus {
+  outline: 2px solid rgba(45, 97, 233, 0.2);
+  border-color: #2d61e9;
+}
+
+.field-error,
+.load-error {
+  min-height: 1rem;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+.submit-button {
+  border: 1px solid #2d61e9;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #2d61e9;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.submit-button:hover:enabled {
+  opacity: 0.9;
+}
+
+.submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status-text,
+.form-error {
+  margin: 0;
+  text-align: left;
+}
+
+.status-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-error {
+  color: var(--error);
+  font-size: 0.92rem;
+}
+
+.results-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.results-header {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.signup-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.signup-item,
+.empty-state {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.signup-item div {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+}
+
+.signup-item strong {
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .page-shell {
+    padding: 1rem;
+  }
+
+  .signup-item,
+  .empty-state {
+    flex-direction: column;
+  }
+}

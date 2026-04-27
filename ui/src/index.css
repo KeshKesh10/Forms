@@ -1,0 +1,52 @@
+:root {
+  --text: #1f2937;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --border: #d5dce5;
+  --muted: #64748b;
+  --error: #b42318;
+
+  --sans: 'Segoe UI', Tahoma, sans-serif;
+
+  font: 16px/1.45 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+#root {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  text-align: left;
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.4rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
